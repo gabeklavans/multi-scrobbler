@@ -27,6 +27,7 @@ import { TealSourceAIOConfig, TealSourceConfig } from "./tealfm.js";
 import { RockskySourceAIOConfig, RockskySourceConfig } from "./rocksky.js";
 import { LibrefmSouceAIOConfig, LibrefmSourceConfig } from "./librefm.js";
 import { SonosSourceAIOConfig, SonosSourceConfig } from "./sonos.js";
+import { AppleMusicAIOSourceConfig, AppleMusicSourceConfig } from "./apple.js";
 
 
 export type SourceConfig =
@@ -58,7 +59,8 @@ export type SourceConfig =
     | KoitoSourceConfig
     | TealSourceConfig
     | RockskySourceConfig
-    | SonosSourceConfig;
+    | SonosSourceConfig
+    | AppleMusicSourceConfig;
 
 export type SourceAIOConfig =
     SpotifySourceAIOConfig
@@ -89,7 +91,8 @@ export type SourceAIOConfig =
     | KoitoSourceAIOConfig
     | TealSourceAIOConfig
     | RockskySourceAIOConfig
-    | SonosSourceAIOConfig;
+    | SonosSourceAIOConfig
+    | AppleMusicAIOSourceConfig;
 
 /** Used for docusaurus schemas
  *  We need to show "array of" for each type of config when looking at File Config
@@ -128,6 +131,7 @@ export type KoitoSourceConfigs = KoitoSourceConfig[];
 export type TealSourceConfigs = TealSourceConfig[];
 export type RockskySourceConfigs = RockskySourceConfig[];
 export type SonosSourceConfigs = SonosSourceConfig[];
+export type AppleMusicSourceConfig = AppleMusicSourceConfig[];
 
 
 export type SourceType =
@@ -159,7 +163,8 @@ export type SourceType =
     | 'koito'
     | 'tealfm'
     | 'rocksky'
-    | 'sonos';
+    | 'sonos'
+    | 'apple';
     
 export const sourceTypes: SourceType[] = [
     'spotify',
@@ -190,7 +195,8 @@ export const sourceTypes: SourceType[] = [
     'koito',
     'tealfm',
     'rocksky',
-    'sonos'
+    'sonos',
+    'apple'
 ];
 
 export const atomicSourceInterfaces = [
@@ -222,7 +228,8 @@ export const atomicSourceInterfaces = [
     'KoitoSourceConfig',
     'TealSourceConfig',
     'RockskySourceConfig',
-    'SonosSourceConfig'
+    'SonosSourceConfig',
+    'AppleMusicSourceConfig'
 ];
 
 export const sourceInterfaces = [

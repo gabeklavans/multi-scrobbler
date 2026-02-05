@@ -54,6 +54,7 @@ import { ListenBrainzData } from '../common/infrastructure/config/client/listenb
 import { KoitoData } from '../common/infrastructure/config/client/koito.js';
 import { TealData } from '../common/infrastructure/config/client/tealfm.js';
 import { RockSkyData } from '../common/infrastructure/config/client/rocksky.js';
+import { AppleMusicSourceConfig } from '../common/infrastructure/config/source/apple.js';
 
 type groupedNamedConfigs = {[key: string]: ParsedConfig[]};
 
@@ -172,6 +173,8 @@ export default class ScrobbleSources {
                     return "RockskySourceConfig";
                 case 'sonos':
                     return 'SonosSourceConfig';
+                case 'apple':
+                    return 'AppleMusicSourceConfig';
             }
     }
 
@@ -1059,6 +1062,10 @@ export default class ScrobbleSources {
             case 'sonos':
                 const {SonosSource} = (await import('./SonosSource.js'));
                 newSource = await new SonosSource(name, compositeConfig as SonosSourceConfig, this.internalConfig, this.emitter);
+                break;
+            case 'apple':
+                const {AppleSource} = (await import('./AppleSource.js'));
+                newSource = await new AppleSource(name, compositeConfig as AppleMusicSourceConfig, this.internalConfig, this.emitter);
                 break;
             default:
                 break;
